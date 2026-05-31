@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-uk-carbon-intensity"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "UK Carbon Intensity subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-uk-carbon-intensity"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "uk.carbon.intensity/list",
+  "uk.carbon.intensity/get",
+  "uk.carbon.intensity/schema",
+  "health/check",
+]
+subject_kinds = ["uk.carbon.intensity"]
+
+[[env]]
+key = "UK_CARBON_INTENSITY_API_URL"
+description = "Optional Carbon Intensity API URL. Defaults to https://api.carbonintensity.org.uk/intensity."
+required = false
+
+[[env]]
+key = "UK_CARBON_INTENSITY_FROM"
+description = "Optional start datetime for historical or forecast intervals."
+required = false
+
+[[env]]
+key = "UK_CARBON_INTENSITY_TO"
+description = "Optional end datetime for interval queries. Used only with UK_CARBON_INTENSITY_FROM."
+required = false
+
+[[env]]
+key = "UK_CARBON_INTENSITY_QUERY"
+description = "Optional local text query over timestamps, forecast, actual, and index."
+required = false
+
+[[env]]
+key = "UK_CARBON_INTENSITY_INDEX"
+description = "Optional local intensity index filter such as low, moderate, high, or very high."
+required = false
+
+[[env]]
+key = "UK_CARBON_INTENSITY_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
